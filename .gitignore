@@ -1,0 +1,10 @@
+/dist/
+/release/
+/.vs/
+*.dll
+*.exe
+*.pdb
+*.log
+*.cfg
+*.user
+*.zip
