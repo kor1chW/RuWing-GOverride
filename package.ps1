@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Out = (Join-Path $PSScriptRoot 'release'),
     [string]$Dll = (Join-Path $PSScriptRoot 'dist\GOverride.dll'),
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}$')][string]$Owner = 'kor1chW',
@@ -17,7 +17,7 @@ $artifact = [ordered]@{
     version = $version
     category = 'release'
     type = 'plugin'
-    gameVersion = '0.35'
+    gameVersion = '0.35.3'
     downloadUrl = "$base/releases/download/v$version/GOverride.dll"
     hash = "sha256:$hash"
     dependencies = @()
@@ -26,7 +26,8 @@ $artifact = [ordered]@{
 $manifest = [ordered]@{
     id = 'com.ruwing.goverride'
     displayName = 'RuWing-GOverride'
-    description = 'Override G and angle-of-attack limits with one button. Keep stability assist, get pilot and wing load warnings, and choose which limits to override. Multiplayer requires host permission. Optional wing fatigue is single-player only.'
+    description = 'Toggle G and angle-of-attack limits with one button. Multiplayer requires host permission.' +
+        "`n`n" + 'Снимайте и возвращайте ограничения по перегрузке и углу атаки одной кнопкой. В сети нужно разрешение хоста.'
     tags = @('mod', 'Flight Controls')
     urls = @([ordered]@{name = 'info'; url = $base})
     authors = @($Owner)
